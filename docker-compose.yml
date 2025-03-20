@@ -17,6 +17,8 @@ services:
     environment:
       - BASIC_AUTH_USER=user
       - BASIC_AUTH_PASS=***REMOVED***
+      - ROOT_AUTH_USER=admin
+      - ROOT_AUTH_PASS=***REMOVED***
     depends_on:
       app:
         condition: service_healthy

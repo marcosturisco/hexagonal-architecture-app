@@ -9,6 +9,7 @@ import com.turisco.learning.adapter.outbound.report.enums.MediaTypeEnum;
 import com.turisco.learning.adapter.outbound.report.main.ReportService;
 import com.turisco.learning.domain.exception.InvalidAnimalException;
 import com.turisco.learning.domain.service.AnimalService;
+import com.turisco.learning.exception.AnimalNotFoundException;
 import com.turisco.learning.exception.CreateAnimalException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -145,6 +146,9 @@ public class AnimalController {
     @Operation(summary = "Get an animal by id", description = "Return an registered animal by id")
     public EntityModel<AnimalAttributeInterface> exposeAnimal(@PathVariable Long id) {
         var animal = service.get(id);
+        if (animal == null) {
+            throw new AnimalNotFoundException(id);
+        }
 
         return EntityModel.of(animal,
                 linkTo(methodOn(AnimalController.class).exposeAnimal(id)).withSelfRel(),

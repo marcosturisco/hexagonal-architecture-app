@@ -1,3 +1,10 @@
+> [!NOTE]
+> **This is the "before" of the [Hexagonal in Practice](https://github.com/marcosturisco/hexagonal-in-practice) LinkedIn series.**
+> It is my original study project, and the posts point out its mistakes one by one.
+> The exact version discussed in the series is frozen at the tag **[`before-series`](https://github.com/marcosturisco/hexagonal-architecture-app/tree/before-series)**.
+> For the refactored version (framework-free domain, explicit ports, tests and one-command setup), see
+> **[hexagonal-in-practice](https://github.com/marcosturisco/hexagonal-in-practice)**.
+
 This project demonstrates the implementation of a system using various technologies to efficiently deliver features to the user while following best software development practices.
 The application was developed over the following technologies and features:
 

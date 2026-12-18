@@ -5,6 +5,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.ComponentScan;
 
+import java.util.Map;
+
 @SpringBootApplication
 @ComponentScan(basePackages = "com.turisco.learning")
 public class App {
@@ -13,7 +15,8 @@ public class App {
         dotenv.entries().forEach(entry -> System.setProperty(entry.getKey(), entry.getValue()));
 
         SpringApplication app = new SpringApplication(App.class);
-        app.setAdditionalProfiles("prod");
+        // "prod" is used only when no profile is set (e.g. via --spring.profiles.active or SPRING_PROFILES_ACTIVE)
+        app.setDefaultProperties(Map.of("spring.profiles.default", "prod"));
         app.run(args);
     }
 }
